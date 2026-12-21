@@ -264,7 +264,7 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f8fc] text-slate-900">
+    <main id="overview" className="min-h-screen bg-[#f7f8fc] text-slate-900">
       <div className="flex min-h-screen">
         <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white p-6 md:flex md:flex-col">
           <div className="mb-10 flex items-center gap-3">
@@ -282,18 +282,34 @@ export default function Home() {
           </p>
 
           <nav className="space-y-2">
-            <div className="rounded-xl bg-indigo-50 px-4 py-3 font-semibold text-indigo-700">
+            <button
+              type="button"
+              onClick={() => document.getElementById("overview")?.scrollIntoView({ behavior: "smooth" })}
+              className="w-full rounded-xl bg-indigo-50 px-4 py-3 text-left font-semibold text-indigo-700 transition hover:bg-indigo-100"
+            >
               Overview
-            </div>
-            <div className="rounded-xl px-4 py-3 text-slate-600">
+            </button>
+            <button
+              type="button"
+              onClick={() => document.getElementById("workloads")?.scrollIntoView({ behavior: "smooth" })}
+              className="w-full rounded-xl px-4 py-3 text-left text-slate-600 transition hover:bg-slate-50"
+            >
               Workloads
-            </div>
-            <div className="rounded-xl px-4 py-3 text-slate-600">
+            </button>
+            <button
+              type="button"
+              onClick={() => document.getElementById("optimization")?.scrollIntoView({ behavior: "smooth" })}
+              className="w-full rounded-xl px-4 py-3 text-left text-slate-600 transition hover:bg-slate-50"
+            >
               Optimization
-            </div>
-            <div className="rounded-xl px-4 py-3 text-slate-600">
+            </button>
+            <button
+              type="button"
+              onClick={() => window.alert("Public shared reports are not available in this version yet.")}
+              className="w-full rounded-xl px-4 py-3 text-left text-slate-600 transition hover:bg-slate-50"
+            >
               Shared reports
-            </div>
+            </button>
           </nav>
 
           <div className="mt-auto rounded-2xl bg-slate-50 p-4">
@@ -344,7 +360,7 @@ export default function Home() {
               />
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
+            <div id="workloads" className="scroll-mt-8 grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="mb-6">
                  <h2 className="text-lg font-bold">
@@ -629,18 +645,20 @@ export default function Home() {
                     </div>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={handleAnalyze}
-                    disabled={workloads.length === 0}
-                    className="mt-5 w-full rounded-xl bg-slate-900 px-5 py-3.5 font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    Analyze all workloads
-                  </button>
+                  <div id="optimization" className="scroll-mt-8">
+                    <button
+                      type="button"
+                      onClick={handleAnalyze}
+                      disabled={workloads.length === 0}
+                      className="mt-5 w-full rounded-xl bg-slate-900 px-5 py-3.5 font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      Analyze all workloads
+                    </button>
 
-                  <p className="mt-3 text-xs leading-5 text-slate-600">
-                    Workloads are saved automatically in this browser.
-                  </p>
+                    <p className="mt-3 text-xs leading-5 text-slate-600">
+                      Workloads are saved automatically in this browser.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
