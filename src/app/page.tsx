@@ -102,6 +102,9 @@ export default function Home() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [result, setResult] = useState<WorkloadResult | null>(null);
   const [error, setError] = useState("");
+  const [intakeDescription, setIntakeDescription] = useState("");
+  const [intakeLoading, setIntakeLoading] = useState(false);
+  const [intakeError, setIntakeError] = useState("");
   const [loaded, setLoaded] = useState(false);
 
   // Restore saved workloads after the component mounts.
@@ -168,6 +171,43 @@ export default function Home() {
     setDraft(createEmptyWorkload());
     setEditingId(null);
     setError("");
+  }
+
+  async function handleAiIntake() {
+    if (!intakeDescription.trim()) {
+      setIntakeError("Describe your AI workload first.");
+      return;
+    }
+
+    setIntakeLoading(true);
+    setIntakeError("");
+
+    try {
+      const response = await fetch("/api/intake", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ description: intakeDescription }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error ?? "Could not analyse this description.");
+      }
+
+      setDraft({
+        ...data.workload,
+        id: editingId ?? "",
+      });
+      setResult(null);
+      setError("");
+    } catch (err) {
+      setIntakeError(
+        err instanceof Error ? err.message : "AI intake failed. Please try again.",
+      );
+    } finally {
+      setIntakeLoading(false);
+    }
   }
 
   function handleSaveWorkload() {
@@ -370,6 +410,45 @@ export default function Home() {
                     Configure each AI workload separately, then optimize them
                     together.
                   </p>
+                </div>
+
+                <div className="mb-6 rounded-xl border border-indigo-200 bg-indigo-50/60 p-5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg">?</span>
+                    <h3 className="font-semibold text-slate-900">Describe your workload with AI</h3>
+                  </div>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Explain what your AI application does. Gemini will suggest workload settings for you to review.
+                  </p>
+                  <textarea
+                    value={intakeDescription}
+                    onChange={(e) => {
+                      setIntakeDescription(e.target.value);
+                      setIntakeError("");
+                    }}
+                    maxLength={2000}
+                    rows={3}
+                    placeholder="Example: Customer support chatbot with 100,000 monthly requests, 1,000 input tokens and 500 output tokens per request."
+                    className={`${inputClass} mt-3 resize-y`}
+                  />
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xs text-slate-500">
+                      {intakeDescription.length}/2000 characters
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleAiIntake}
+                      disabled={intakeLoading || !intakeDescription.trim()}
+                      className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                    >
+                      {intakeLoading ? "Analysing..." : "? Generate with AI"}
+                    </button>
+                  </div>
+                  {intakeError && (
+                    <p role="alert" className="mt-3 text-sm text-red-600">
+                      {intakeError}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-5">
