@@ -273,11 +273,11 @@ export default function Home() {
             </div>
             <div>
               <h1 className="text-xl font-bold tracking-tight">tokentrim</h1>
-              <p className="text-xs text-slate-500">LLM Cost Optimizer</p>
+              <p className="text-xs text-slate-600">LLM Cost Optimizer</p>
             </div>
           </div>
 
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-600">
             Workspace
           </p>
 
@@ -298,7 +298,7 @@ export default function Home() {
 
           <div className="mt-auto rounded-2xl bg-slate-50 p-4">
             <p className="text-sm font-semibold">Need help?</p>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
+            <p className="mt-1 text-xs leading-5 text-slate-600">
               Find the right model strategy for your AI workloads.
             </p>
           </div>
@@ -307,7 +307,7 @@ export default function Home() {
         <section className="min-w-0 flex-1">
           <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-5">
             <div>
-              <p className="text-sm text-slate-500">Workspace / Overview</p>
+              <p className="text-sm text-slate-600">Workspace / Overview</p>
               <h2 className="mt-1 text-xl font-bold">Cost overview</h2>
             </div>
             <div className="rounded-full border border-slate-200 px-4 py-2 text-sm font-medium">
@@ -323,7 +323,7 @@ export default function Home() {
               <h1 className="mt-2 text-3xl font-bold tracking-tight">
                 Make every token count.
               </h1>
-              <p className="mt-2 max-w-2xl text-slate-500">
+              <p className="mt-2 max-w-2xl text-slate-600">
                 Understand your LLM spending and discover smarter ways to
                 reduce costs without compromising quality.
               </p>
@@ -347,10 +347,10 @@ export default function Home() {
             <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="mb-6">
-                  <h3 className="text-lg font-bold">
-                    {editingId ? "Edit workload" : "Add a workload"}
-                  </h3>
-                  <p className="mt-1 text-sm text-slate-500">
+                 <h2 className="text-lg font-bold">
+                {editingId ? "Edit workload" : "Add a workload"}
+                 </h2>
+                  <p className="mt-1 text-sm text-slate-600">
                     Configure each AI workload separately, then optimize them
                     together.
                   </p>
@@ -509,7 +509,7 @@ export default function Home() {
                     </Field>
                   </div>
 
-                  <p className="text-xs leading-5 text-slate-500">
+                  <p className="text-xs leading-5 text-slate-600">
                     Enter the estimated share of repeated input prefixes and
                     requests that can wait up to 24 hours.
                   </p>
@@ -544,7 +544,7 @@ export default function Home() {
 
               <div className="space-y-5">
                 <div className="rounded-2xl bg-indigo-600 p-6 text-white shadow-sm">
-                  <p className="text-sm font-medium text-indigo-100">
+                  <p className="text-sm font-medium text-indigo-50">
                     Optimization insight
                   </p>
                   <h3 className="mt-3 text-2xl font-bold">
@@ -556,13 +556,13 @@ export default function Home() {
                           : "Already cost-efficient"
                       : "Spend smarter."}
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-indigo-100">
+                  <p className="mt-3 text-sm leading-6 text-indigo-50">
                     {result
                       ? `${result.lines.length} workloads analyzed. ${result.lines[0]?.reason ?? ""}`
                       : "Compare model tiers, intelligent routing, caching, and batch processing to identify cost-saving opportunities."}
                   </p>
                   <div className="mt-6 rounded-xl bg-white/10 p-4">
-                    <p className="text-xs text-indigo-100">
+                    <p className="text-xs text-indigo-50">
                       Saved workloads
                     </p>
                     <p className="mt-1 text-2xl font-bold">
@@ -580,7 +580,7 @@ export default function Home() {
                   </div>
 
                   {workloads.length === 0 ? (
-                    <p className="mt-4 text-sm leading-6 text-slate-500">
+                    <p className="mt-4 text-sm leading-6 text-slate-600">
                       No workloads added yet. Complete the form and select
                       Add workload to get started.
                     </p>
@@ -596,12 +596,12 @@ export default function Home() {
                               <p className="font-semibold">
                                 {workload.label}
                               </p>
-                              <p className="mt-1 text-xs text-slate-500">
+                              <p className="mt-1 text-xs text-slate-600">
                                 {MODELS.find(
                                   (item) => item.id === workload.modelId,
                                 )?.name ?? workload.modelId}
                               </p>
-                              <p className="mt-1 text-xs text-slate-500">
+                              <p className="mt-1 text-xs text-slate-600">
                                 {workload.requestsPerMonth.toLocaleString()}{" "}
                                 requests/month
                               </p>
@@ -638,7 +638,7 @@ export default function Home() {
                     Analyze all workloads
                   </button>
 
-                  <p className="mt-3 text-xs leading-5 text-slate-500">
+                  <p className="mt-3 text-xs leading-5 text-slate-600">
                     Workloads are saved automatically in this browser.
                   </p>
                 </div>
@@ -647,7 +647,7 @@ export default function Home() {
 
             {result && <Results result={result} />}
 
-            <p className="pb-4 text-center text-xs text-slate-400">
+            <p className="pb-4 text-center text-xs text-slate-600">
               Tokentrim - LLM cost intelligence
             </p>
           </div>
@@ -662,14 +662,14 @@ function Results({ result }: { result: WorkloadResult }) {
     <section className="space-y-5">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h3 className="text-lg font-bold">Optimization results</h3>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-600">
           Combined estimates for {result.lines.length} workloads, based on the
           current model catalog.
         </p>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl bg-slate-50 p-4">
-            <p className="text-sm text-slate-500">Current monthly spend</p>
+            <p className="text-sm text-slate-600">Current monthly spend</p>
             <p className="mt-2 text-2xl font-bold">
               {money(result.baselineMonthly)}
             </p>
@@ -716,7 +716,7 @@ function Results({ result }: { result: WorkloadResult }) {
 
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <div>
-                    <p className="text-xs text-slate-500">Current model</p>
+                    <p className="text-xs text-slate-600">Current model</p>
                     <p className="mt-1 font-medium">
                       {MODELS.find(
                         (item) => item.id === line.currentModelId,
@@ -725,7 +725,7 @@ function Results({ result }: { result: WorkloadResult }) {
                   </div>
 
                   <div>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-600">
                       Recommended model
                     </p>
                     <p className="mt-1 font-semibold text-indigo-700">
@@ -738,13 +738,13 @@ function Results({ result }: { result: WorkloadResult }) {
 
                 <div className="mt-4 flex flex-wrap gap-5 text-sm">
                   <p>
-                    <span className="text-slate-500">Current cost: </span>
+                    <span className="text-slate-600">Current cost: </span>
                     <span className="font-semibold">
                       {money(line.baselineMonthly)}
                     </span>
                   </p>
                   <p>
-                    <span className="text-slate-500">Monthly savings: </span>
+                    <span className="text-slate-600">Monthly savings: </span>
                     <span className="font-semibold text-emerald-700">
                       {money(line.totalMonthlySavings)}
                     </span>
@@ -773,7 +773,7 @@ function Results({ result }: { result: WorkloadResult }) {
                                 (item) => item.id === option.modelId,
                               )?.name ?? option.modelId}
                             </p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-slate-600">
                               {option.tradeoff}
                             </p>
                           </div>
@@ -782,7 +782,7 @@ function Results({ result }: { result: WorkloadResult }) {
                             <p className="text-sm font-semibold">
                               {money(option.monthlyCost)}
                             </p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-slate-600">
                               {money(option.savingsVsCurrent)} savings
                             </p>
                           </div>
@@ -866,7 +866,7 @@ function StatCard({
 }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <p className="text-sm text-slate-500">{title}</p>
+      <p className="text-sm text-slate-600">{title}</p>
       <p className="mt-3 text-2xl font-bold">{value}</p>
     </div>
   );
