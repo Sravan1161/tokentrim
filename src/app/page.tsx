@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { MODELS } from "../lib/engine/models";
 import { analyseWorkload } from "../lib/engine/engine";
 import type {
@@ -835,6 +835,7 @@ function Results({ result }: { result: WorkloadResult }) {
   );
 }
 
+
 function Field({
   label,
   children,
@@ -842,10 +843,16 @@ function Field({
   label: string;
   children: React.ReactNode;
 }) {
+  const id = useId();
+
   return (
     <div>
-      <label className="mb-2 block text-sm font-semibold">{label}</label>
-      {children}
+      <label htmlFor={id} className="mb-2 block text-sm font-semibold">
+        {label}
+      </label>
+      {React.cloneElement(children as React.ReactElement<{ id?: string }>, {
+        id,
+      })}
     </div>
   );
 }
