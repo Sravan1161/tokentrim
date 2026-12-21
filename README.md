@@ -1,4 +1,4 @@
-# Tokentrim — LLM Cost Optimizer
+﻿# Tokentrim â€” LLM Cost Optimizer
 
 **Find smarter ways to reduce your AI API spending.**
 
@@ -21,7 +21,7 @@ Tokentrim is a web-based LLM cost optimization tool designed for developers and 
 
 ## Demo Video
 
-**Video walkthrough:** [Add your Loom or video demonstration URL here]
+**Video walkthrough:** https://www.loom.com/share/f1d509de3a5a4c9ba502d93e8e407657
 
 The walkthrough should demonstrate:
 - Adding and editing AI workloads.
@@ -224,29 +224,29 @@ These are observed results from a Lighthouse test of the deployed application. S
 
 ```text
 tokentrim/
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── src/
-│   ├── app/
-│   └── lib/
-│       └── engine/
-├── public/
-├── ARCHITECTURE.md
-├── BUILD_LOG.md
-├── CUSTOMER_CONVERSATIONS.md
-├── DEVLOG.md
-├── GTM.md
-├── LANDING_COPY.md
-├── METRICS.md
-├── MODEL_TIERS.md
-├── PRICING_SOURCES.md
-├── PROMPTS.md
-├── RETRO.md
-├── TESTS.md
-├── UNIT_ECONOMICS.md
-├── package.json
-└── README.md
+â”œâ”€â”€ .github/
+â”‚   â””â”€â”€ workflows/
+â”‚       â””â”€â”€ ci.yml
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ app/
+â”‚   â””â”€â”€ lib/
+â”‚       â””â”€â”€ engine/
+â”œâ”€â”€ public/
+â”œâ”€â”€ ARCHITECTURE.md
+â”œâ”€â”€ BUILD_LOG.md
+â”œâ”€â”€ CUSTOMER_CONVERSATIONS.md
+â”œâ”€â”€ DEVLOG.md
+â”œâ”€â”€ GTM.md
+â”œâ”€â”€ LANDING_COPY.md
+â”œâ”€â”€ METRICS.md
+â”œâ”€â”€ MODEL_TIERS.md
+â”œâ”€â”€ PRICING_SOURCES.md
+â”œâ”€â”€ PROMPTS.md
+â”œâ”€â”€ RETRO.md
+â”œâ”€â”€ TESTS.md
+â”œâ”€â”€ UNIT_ECONOMICS.md
+â”œâ”€â”€ package.json
+â””â”€â”€ README.md
 ```
 
 ## Author
@@ -255,3 +255,4 @@ Developed as a web development assignment project.
 
 **Repository:** https://github.com/Sravan1161/tokentrim
 **Deployment:** https://tokentrim-iota-ten.vercel.app/
+
